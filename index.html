@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>湯けむり町ルール帖 — Yukemuri Town Rules</title>
+<meta name="description" content="小さな温泉町にルールを決めると、AI住民たちがそのルールで暮らし始め、町が変化していくゲーム。">
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">♨️ 湯けむり町ルール帖</div>
+  <div class="top-actions">
+    <span id="modeBadge" class="badge">デモモード（ローカル住民）</span>
+    <polli-connect id="polliConnect" budget="1" expiry="7" models="text"></polli-connect>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="town-panel">
+    <div class="town-head">
+      <h1>ゆげ町 <span id="dayLabel">1日目 / 7日間</span></h1>
+      <div id="weather" class="weather">🌤️ 湯けむり日和</div>
+    </div>
+    <div id="town" class="town" aria-label="ゆげ町の様子">
+      <div class="mountain m1"></div><div class="mountain m2"></div>
+      <div class="steam s1">〰️</div><div class="steam s2">〰️</div><div class="steam s3">〰️</div>
+      <div id="buildings" class="buildings"></div>
+      <div id="residents" class="residents"></div>
+      <div id="townFx" class="town-fx"></div>
+      <div class="river"></div>
+    </div>
+    <div id="meters" class="meters"></div>
+    <div class="active-rules">
+      <h2>📜 現在の町のルール</h2>
+      <ul id="ruleList"><li class="empty">まだルールはありません。町長、最初のルールをどうぞ。</li></ul>
+    </div>
+  </section>
+
+  <section class="play-panel">
+    <div id="startScreen" class="card">
+      <h2>あなたは、ゆげ町の新町長です。</h2>
+      <p>小さな温泉町に<strong>ルールを1つ</strong>決めると、8人の住民がそのルールで暮らし始めます。うまくいくルールもあれば、思わぬ副作用が出るルールも。7日間、町をどう育てるかはあなた次第。</p>
+      <ul class="howto">
+        <li>🃏 ルールカードを選ぶか、自由にルールを書く</li>
+        <li>👥 住民の反応と町のメーターが変化する</li>
+        <li>🔄 ルールは途中で廃止・変更できる</li>
+        <li>🏆 7日目の終わりに町の評価が出る</li>
+      </ul>
+      <button id="startBtn" class="primary">町長に就任する</button>
+      <p class="note">サインインすると住民はPollinationsのAIが演じ、あなたの残高（クエストクレジット可）で動きます。未サインインでもデモモードで全て遊べます。</p>
+    </div>
+
+    <div id="gameScreen" class="card hidden">
+      <h2 id="promptTitle">今日のルールを決めよう</h2>
+      <div id="ruleCards" class="rule-cards"></div>
+      <label class="free-rule">
+        <span>✍️ 自分でルールを書く</span>
+        <input id="freeRule" type="text" maxlength="60" placeholder="例：全員、朝は温泉に入ってから仕事をする">
+      </label>
+      <button id="enactBtn" class="primary" disabled>このルールを施行する</button>
+      <button id="skipBtn" class="ghost">今日はルールを変えない</button>
+      <div id="loading" class="loading hidden">住民たちがルールを読んでいます…♨️</div>
+    </div>
+
+    <div id="resultScreen" class="card hidden">
+      <h2 id="headline"></h2>
+      <p id="sideEffect" class="side-effect"></p>
+      <div id="reactions" class="reactions"></div>
+      <button id="nextBtn" class="primary">次の日へ</button>
+    </div>
+
+    <div id="endScreen" class="card hidden">
+      <h2 id="endTitle"></h2>
+      <p id="endText"></p>
+      <div id="endStats" class="end-stats"></div>
+      <button id="restartBtn" class="primary">もう一度、町長になる</button>
+    </div>
+
+    <div class="card log-card">
+      <h2>🗞️ 町内回覧板</h2>
+      <ol id="log" class="log"></ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="https://pollinations.ai/?ref=badge" target="_blank" rel="noopener">
+    <img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with Pollinations" height="28">
+  </a>
+  <span>Quest #24033「Your rule, their town」</span>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
